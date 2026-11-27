@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace TypiCMS\Modules\Sidebar;
 
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class SidebarServiceProvider extends ServiceProvider
 {
     public function boot(): void
     {
-        $this->loadViewsFrom(__DIR__.'/../resources/views/admin', 'admin');
+        View::addLocation(__DIR__.'/../resources/views');
 
         $this->publishes([
             __DIR__.'/../resources/views/admin/sidebar' => resource_path('views/admin/sidebar'),
