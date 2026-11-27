@@ -1,7 +1,7 @@
 <li class="sidebar-panel sidebar-panel-{{ $group->id }}">
     @if ($group->shouldShowHeading())
         <a
-            class="sidebar-panel-title @if (config('typicms.user.menus_'.$group->id.'_collapsed')) collapsed @endif"
+            class="btn sidebar-panel-title @if (config('typicms.user.menus_'.$group->id.'_collapsed')) collapsed @endif"
             href="#{{ $group->id }}"
             data-bs-toggle="collapse"
         >{{ $group->name }}</a>
