@@ -19,7 +19,7 @@ trait Renderable
         return '';
     }
 
-    /** @return view-string */
+    /** @phpstan-return view-string */
     public function getView(): string
     {
         return $this->view;
