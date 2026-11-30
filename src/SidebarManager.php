@@ -30,7 +30,7 @@ class SidebarManager implements Stringable
     public function build(?Closure $callback = null): SidebarManager
     {
         if ($callback instanceof Closure) {
-            call_user_func($callback, $this);
+            $callback($this);
         }
 
         return $this;
@@ -56,7 +56,7 @@ class SidebarManager implements Stringable
             // Make dependency injection possible
             $parameters = $this->resolveMethodDependencies(['group' => $group], new ReflectionFunction($callback));
 
-            call_user_func_array($callback, $parameters);
+            $callback(...$parameters);
         }
 
         // Add the group to our menu groups

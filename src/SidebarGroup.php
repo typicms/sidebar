@@ -75,7 +75,7 @@ class SidebarGroup
 
         $parameters = $this->resolveMethodDependencies(['item' => $item], new ReflectionFunction($callback));
 
-        call_user_func_array($callback, $parameters);
+        $callback(...$parameters);
 
         // Add the new item to the array
         $this->items->push($item);
